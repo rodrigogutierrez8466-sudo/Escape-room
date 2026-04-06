@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url('https://i.pinimg.com/1200x/19/88/38/1988385cde4bc1d9596a96867e3df134.jpg');
+  background-size: contain;
+  background-position: center;
+}
+</style>
+</head>
+<body>
+</body>
+</html>

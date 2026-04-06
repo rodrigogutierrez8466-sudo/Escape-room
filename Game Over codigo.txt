@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url('https://t3.ftcdn.net/jpg/14/77/74/78/360_F_1477747804_ObfPLQjCpBN6NAfjeTMC89BGgc4eGhgM.jpg'); /* 👈 SEGUNDA IMAGEN */
+  background-size: contain;
+  background-position: center;
+}
+</style>
+</head>
+<body>
+</body>
+</html>

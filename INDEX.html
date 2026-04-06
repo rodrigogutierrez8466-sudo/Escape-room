@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Escape Room</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  height: 100vh;
+
+  background-image: url('https://wallpapers.com/images/hd/zombie-background-wcauacpc85ckd6w7.jpg'); 
+  background-size: cover;
+  background-position: center;
+}
+
+/* Oscurece el fondo */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.timer {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+/* Inputs del código */
+.code-inputs input {
+  width: 40px;
+  height: 50px;
+  font-size: 30px;
+  text-align: center;
+  margin: 5px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.attempts {
+  margin-top: 10px;
+  font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+  <div class="timer" id="timer">45:00</div>
+
+  <h1>Ingresa el código</h1>
+
+  <div class="code-inputs">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+  </div>
+
+  <button onclick="checkCode()">Validar</button>
+
+  <div class="attempts" id="attempts">Intentos restantes: 3</div>
+</div>
+
+<script>
+let correctCode = "12345678"; // 👈 CAMBIA EL CÓDIGO
+let attempts = 3;
+let time = 45 * 60; // 45 minutos en segundos
+
+// ⏱️ Temporizador
+let timerElement = document.getElementById("timer");
+
+let countdown = setInterval(() => {
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+
+  timerElement.textContent = 
+    `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+  time--;
+
+  if (time < 0) {
+    endGame();
+  }
+}, 1000);
+// 🧩 FUNCIÓN NUEVA: limpiar inputs
+function limpiarCodigo() {
+  let inputs = document.querySelectorAll(".code-inputs input");
+
+  inputs.forEach(input => {
+    input.value = "";
+  });
+
+  // volver al primero
+  inputs[0].focus();
+}
+
+// 🔐 Validar código
+function checkCode() {
+  let inputs = document.querySelectorAll(".code-inputs input");
+  let enteredCode = "";
+
+  inputs.forEach(input => {
+    enteredCode += input.value;
+  });
+
+  if (enteredCode === correctCode) {
+    window.location.href = "final.html";
+  } else {
+    attempts--;
+
+    document.getElementById("attempts").textContent = 
+      "Intentos restantes: " + attempts;
+
+    // 👇 LIMPIAR DESPUÉS DE FALLAR
+    limpiarCodigo();
+
+    if (attempts <= 0) {
+      endGame();
+    }
+  }
+}
+
+// ❌ Fin del juego
+function endGame() {
+  clearInterval(countdown);
+  window.location.href = "game%20over.html";
+}
+
+// 🔄 Auto avanzar entre inputs
+const inputs = document.querySelectorAll(".code-inputs input");
+
+inputs.forEach((input, index) => {
+  input.addEventListener("input", () => {
+    if (input.value && index < inputs.length - 1) {
+      inputs[index + 1].focus();
+    }
+  });
+});
+</script>
